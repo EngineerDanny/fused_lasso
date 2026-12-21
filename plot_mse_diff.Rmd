@@ -102,12 +102,12 @@ gg <- ggplot(final_results, aes(x = mean_log_p, y = mean_diff, color = dataset_n
                    force = 2,
                    show.legend = FALSE) +
   scale_x_continuous(
-    "<- highly significant -- log10(p-value with 95% CI) -- not significant ->",
+    "<- highly significant -- log10(p-value) -- not significant ->",
     breaks = seq(-20, 0, by = 5),
     labels = function(x) paste0("10^", x)
   ) +
   scale_y_continuous(
-    "Mean MSE Difference with 95% CI:\nproposed_fuser(all) - cv_glmnet(all)"
+    "Mean MSE Difference:\nproposed_fuser(all) - glmnet_all"
   ) +
   theme_bw() +
   theme(
@@ -116,7 +116,7 @@ gg <- ggplot(final_results, aes(x = mean_log_p, y = mean_diff, color = dataset_n
     panel.grid.minor = element_line(color = "gray95"),
     plot.title = element_text(hjust = 0.5, size = 16)
   ) +
-  labs(title = "Is proposed_fuser beneficial compared to cv_glmnet \nwhen both use all subsets?") +
+  labs(title = "Is proposed_fuser beneficial compared to glmnet \nwhen both use all subsets?") +
   annotate("text", x = -15, y = max(final_results$max_diff) + 0.05, 
            label = "fuser worse", color = "darkred") +
   annotate("text", x = -15, y = min(final_results$min_diff) - 0.01, 
@@ -206,12 +206,12 @@ gg <- ggplot(final_results, aes(x = mean_log_p, y = mean_diff, color = dataset_n
                    force = 2,
                    show.legend = FALSE) +
   scale_x_continuous(
-    "<- highly significant -- log10(p-value with 95% CI) -- not significant ->",
+    "<- highly significant -- log10(p-value) -- not significant ->",
     breaks = seq(-20, 0, by = 5),
     labels = function(x) paste0("10^", x)
   ) +
   scale_y_continuous(
-    "Mean MSE Difference with 95% CI:\nproposed_fuser(all) - cv_glmnet(same)"
+    "Mean MSE Difference:\nproposed_fuser(all) - glmnet_same"
   ) +
   theme_bw() +
   theme(

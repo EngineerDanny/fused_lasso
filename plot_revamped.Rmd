@@ -153,8 +153,8 @@ best_score_tall <- melt(best_score_wide,
 
 # Create clean algorithm labels
 best_score_tall[, algorithm_label := fcase(
-  algorithm == "cv_glmnet_all", "cv_glmnet (all)",
-  algorithm == "cv_glmnet_same", "cv_glmnet (same)",
+  algorithm == "cv_glmnet_all", "glmnet_all",
+  algorithm == "cv_glmnet_same", "glmnet_same",
   algorithm == "featureless_same", "featureless (same)",
   algorithm == "fuser_all", "proposed fuser (all)"
 )]
@@ -237,8 +237,8 @@ print(score_summary)
 
 algorithm_order <- c(
   "featureless (same)",
-  "cv_glmnet (same)",
-  "cv_glmnet (all)",
+  "glmnet_same",
+  "glmnet_all",
   "proposed fuser (all)"
 )
 # Ensure algorithm_label is a factor with proper levels
@@ -276,7 +276,7 @@ gg <- ggplot(score_summary, aes(x = mean_mse, y = algorithm_label)) +
   geom_rect(data = data.frame(
   task_id = factor(c(best_taxa_glmnet_same_best, best_taxa_fuser_all_best, best_taxa_glmnet_all_best), 
                   levels = task_id_order),
-  algorithm_label = c("cv_glmnet (same)", "proposed fuser (all)", "cv_glmnet (all)"),
+  algorithm_label = c("glmnet_same", "proposed fuser (all)", "glmnet_all"),
   xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf
 ), aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), 
   alpha = 0.1, fill = "yellow", inherit.aes = FALSE) +

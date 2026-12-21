@@ -25,3 +25,6 @@ HMPv35-18-June-919-benchmark
 !/SAC_JoCB/submission_figures/
 /SAC_JoCB/submission_figures/*
 !/SAC_JoCB/submission_figures/Fig[1-7].eps
+
+# Keep the marked review manuscript local
+/SAC_JoCB/main_marked.tex
